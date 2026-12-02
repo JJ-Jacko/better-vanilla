@@ -1,0 +1,13 @@
+package com.jacko.bettervanilla.item;
+
+import com.jacko.bettervanilla.BVCommon;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+
+public class BVItemIds {
+    public static ResourceKey<Item> create(String name) {
+        return ResourceKey.create(Registries.ITEM, BVCommon.id(name));
+    }
+}

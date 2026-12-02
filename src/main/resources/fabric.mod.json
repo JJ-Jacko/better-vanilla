@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "better-vanilla",
+	"version": "${version}",
+	"name": "Better Vanilla",
+	"description": "A mod that adds things Mojang was too lazy to add (or forgot), without affecting vanilla gameplay.",
+	"authors": [
+		"Jacko"
+	],
+	"contact": {
+		"sources": "https://github.com/JJ-Jacko/better-vanilla"
+	},
+	"icon": "assets/better-vanilla/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.jacko.bettervanilla.BVCommon"
+		],
+		"fabric-datagen": [
+			"com.jacko.bettervanilla.datagen.BVData"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

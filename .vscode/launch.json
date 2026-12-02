@@ -1,0 +1,74 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Minecraft Client",
+            "type": "java",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/run",
+            "console": "internalConsole",
+            "stopOnEntry": false,
+            "mainClass": "net.fabricmc.devlaunchinjector.Main",
+            "vmArgs": [
+                "-Dfabric.dli.config=${workspaceFolder}/.gradle/loom-cache/launch.cfg",
+                "-Dfabric.dli.env=client",
+                "-Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient",
+                "-XX:StackShadowPages=32",
+                "--sun-misc-unsafe-memory-access=allow",
+                "--enable-native-access=ALL-UNNAMED"
+            ],
+            "args": [
+                "--width", "1440",
+                "--height", "1024",
+                "--username", "Jacko",
+                "--quickPlaySingleplayer", "New World"
+            ],
+            "projectName": "better-vanilla"
+        },
+        {
+            "name": "Data Generation",
+            "type": "java",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/run/datagen",
+            "console": "internalConsole",
+            "stopOnEntry": false,
+            "mainClass": "net.fabricmc.devlaunchinjector.Main",
+            "vmArgs": [
+                "-Dfabric.dli.config=${workspaceFolder}/.gradle/loom-cache/launch.cfg",
+                "-Dfabric.dli.env=client",
+                "-Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient",
+                "-XX:StackShadowPages=32",
+                "--sun-misc-unsafe-memory-access=allow",
+                "--enable-native-access=ALL-UNNAMED",
+                "-Dfabric-api.datagen",
+                "-Dfabric-api.datagen.output-dir=${workspaceFolder}/src/main/generated",
+                "-Dfabric-api.datagen.modid=better-vanilla"
+            ],
+            "projectName": "better-vanilla"
+        },
+        {
+            "name": "Minecraft Server",
+            "type": "java",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/run",
+            "console": "integratedTerminal",
+            "stopOnEntry": false,
+            "mainClass": "net.fabricmc.devlaunchinjector.Main",
+            "vmArgs": [
+                "-Dfabric.dli.config=${workspaceFolder}/.gradle/loom-cache/launch.cfg",
+                "-Dfabric.dli.env=server",
+                "-Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer",
+                "--sun-misc-unsafe-memory-access=allow",
+                "--enable-native-access=ALL-UNNAMED"
+            ],
+            "args": ["nogui"],
+            "projectName": "better-vanilla"
+        },
+        {
+            "name": "Minecraft Java Document",
+            "type": "editor-browser",
+            "request": "launch",
+            "url": "${workspaceFolder}/build/docs/MC-doc/index.html"
+        }
+    ]
+}

@@ -1,0 +1,84 @@
+package com.jacko.bettervanilla.item;
+
+import java.util.function.BiFunction;
+import java.util.function.Function;
+
+import com.jacko.bettervanilla.BVCommon;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.references.BlockItemId;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+public class BVItems {
+    // Items
+
+    // Blocks
+    
+    private static Item registerItem(
+        final ResourceKey<Item> id,
+        final Function<Item.Properties, Item> itemFactory,
+        final Item.Properties properties
+    ) {
+        Item item = itemFactory.apply(properties.setId(id));
+		if (item instanceof BlockItem blockItem) {
+			blockItem.registerBlocks(Item.BY_BLOCK, item);
+		}
+
+        return Registry.register(BuiltInRegistries.ITEM, id, item);
+    }
+
+    private static Item registerItem(
+            final ResourceKey<Item> id,
+            final Item.Properties properties
+    ) {
+        return registerItem(id, Item::new, properties);
+    }
+
+    private static Item registerItem(final ResourceKey<Item> id) {
+        return registerItem(id, Item::new, new Item.Properties());
+    }
+
+    private static Item registerItem(
+            final BlockItemId id,
+            final Function<Item.Properties, Item> itemFactory,
+            final Item.Properties properties
+    ) {
+        return registerItem(id.item(), itemFactory, properties);
+    }
+
+    private static Item registerBlock(
+            final BlockItemId id,
+            final Block block,
+            final BiFunction<Block, Item.Properties, Item> itemFactory,
+            final Item.Properties properties
+    ) {
+        return registerItem(
+            id.item(),
+            p -> itemFactory.apply(block, p),
+            properties.useBlockDescriptionPrefix().requiredFeatures(block.requiredFeatures())
+        );
+    }
+
+    private static Item registerBlock(
+            final BlockItemId id,
+            final Block block,
+            final BiFunction<Block, Item.Properties, Item> itemFactory
+    ) {
+        return registerBlock(id, block, itemFactory, new Item.Properties());
+    }
+
+    private static Item registerBlock(
+            final BlockItemId id,
+            final Block block
+    ) {
+        return registerBlock(id, block, BlockItem::new);
+    }
+
+    public static void init() {
+        BVCommon.LOGGER.info("Initializing items...");
+    }
+}
