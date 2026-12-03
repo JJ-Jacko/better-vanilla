@@ -2,12 +2,16 @@ package com.jacko.bettervanilla.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.jacko.bettervanilla.block.BVBlocks;
+
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 
 public class BVRecipesProvider extends FabricRecipeProvider {
@@ -24,7 +28,7 @@ public class BVRecipesProvider extends FabricRecipeProvider {
         return new RecipeProvider(recipes, advancements) {
             @Override
             public void buildRecipes() {
-
+                nineBlockStorageRecipes(RecipeCategory.MISC, Items.SUGAR_CANE, RecipeCategory.BUILDING_BLOCKS, BVBlocks.SUGAR_CANE_BLOCK);
             }
         };
     }

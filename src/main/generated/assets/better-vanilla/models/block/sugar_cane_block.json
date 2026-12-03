@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "better-vanilla:block/sugar_cane_block_top",
+    "side": "better-vanilla:block/sugar_cane_block"
+  }
+}

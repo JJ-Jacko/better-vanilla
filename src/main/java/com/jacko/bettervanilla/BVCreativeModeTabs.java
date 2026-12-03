@@ -1,5 +1,7 @@
 package com.jacko.bettervanilla;
 
+import com.jacko.bettervanilla.item.BVItems;
+
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,7 +21,7 @@ public class BVCreativeModeTabs {
         .icon(() -> new ItemStack(Items.COMMAND_BLOCK))
         .title(Component.translatable("better_vanilla_items.better-vanilla"))
         .displayItems(((parameters, output) -> {
-            output.accept(Items.COMMAND_BLOCK);
+            output.accept(BVItems.SUGAR_CANE_BLOCK);
         }))
         .build();
     

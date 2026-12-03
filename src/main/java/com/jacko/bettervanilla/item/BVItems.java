@@ -4,6 +4,8 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 
 import com.jacko.bettervanilla.BVCommon;
+import com.jacko.bettervanilla.block.BVBlockItemIds;
+import com.jacko.bettervanilla.block.BVBlocks;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
@@ -15,6 +17,7 @@ import net.minecraft.world.level.block.Block;
 
 public class BVItems {
     // Items
+    public static final Item SUGAR_CANE_BLOCK = registerBlock(BVBlockItemIds.SUGAR_CANE_BLOCK, BVBlocks.SUGAR_CANE_BLOCK);
 
     // Blocks
     

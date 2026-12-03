@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "better-vanilla:block/sugar_cane_block_x"
+    },
+    "axis=y": {
+      "model": "better-vanilla:block/sugar_cane_block_y"
+    },
+    "axis=z": {
+      "model": "better-vanilla:block/sugar_cane_block_z"
+    }
+  }
+}

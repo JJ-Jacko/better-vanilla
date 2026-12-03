@@ -11,6 +11,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
+import com.jacko.bettervanilla.block.BVBlocks;
+
 public class BVBlockLoot extends FabricBlockLootSubProvider {
     public BVBlockLoot(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(packOutput, registriesFuture);
@@ -18,6 +20,7 @@ public class BVBlockLoot extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
+        dropSelf(BVBlocks.SUGAR_CANE_BLOCK);
     }
 
     @Override

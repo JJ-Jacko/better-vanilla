@@ -1,5 +1,7 @@
 package com.jacko.bettervanilla.datagen;
 
+import com.jacko.bettervanilla.block.BVBlocks;
+
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -12,7 +14,7 @@ public class BVModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators generators) {
-
+        generators.woodProvider(BVBlocks.SUGAR_CANE_BLOCK).logUVLocked(BVBlocks.SUGAR_CANE_BLOCK);
     }
 
     @Override

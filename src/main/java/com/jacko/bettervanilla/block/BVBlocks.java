@@ -9,9 +9,20 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 public class BVBlocks {
+    public static final Block SUGAR_CANE_BLOCK = register(
+        BVBlockItemIds.SUGAR_CANE_BLOCK,
+        RotatedPillarBlock::new,
+        Blocks.logProperties(MapColor.COLOR_LIGHT_GREEN, MapColor.PLANT, SoundType.GRASS)
+            .strength(1.0F)
+    );
+    
     private static Block register(
             final ResourceKey<Block> id,
             final Function<BlockBehaviour.Properties, Block> blockFactory,
