@@ -3,6 +3,7 @@ package com.jacko.bettervanilla.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import com.jacko.bettervanilla.block.BVBlocks;
+import com.jacko.bettervanilla.item.BVItems;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
@@ -16,6 +17,7 @@ public class BVLangENProvider extends FabricLanguageProvider {
     @Override
     public void generateTranslations(Provider registryLookup, TranslationBuilder builder) {
         builder.add("better_vanilla_items.better-vanilla", "Better Vanilla Items");
+        builder.add(BVItems.SUGAR_CANE_BOTTLE, "Sugar Cane Bottle");
         builder.add(BVBlocks.SUGAR_CANE_BLOCK, "Sugar Cane Bale");
     }
 }

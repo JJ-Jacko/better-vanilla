@@ -13,13 +13,22 @@ import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
 public class BVItems {
     // Items
-    public static final Item SUGAR_CANE_BLOCK = registerBlock(BVBlockItemIds.SUGAR_CANE_BLOCK, BVBlocks.SUGAR_CANE_BLOCK);
-
+    public static final Item SUGAR_CANE_BOTTLE = registerItem(
+        BVItemIds.SUGAR_CANE_BOTTLE,
+        new Item.Properties()
+            .craftRemainder(Items.GLASS_BOTTLE)
+            .food(BVFoods.SUGAR_CANE_BOTTLE, BVConsumables.SUGAR_CANE_BOTTLE)
+            .usingConvertsTo(Items.GLASS_BOTTLE)
+            .stacksTo(16)
+    );
+    
     // Blocks
+    public static final Item SUGAR_CANE_BLOCK = registerBlock(BVBlockItemIds.SUGAR_CANE_BLOCK, BVBlocks.SUGAR_CANE_BLOCK);
     
     private static Item registerItem(
         final ResourceKey<Item> id,
