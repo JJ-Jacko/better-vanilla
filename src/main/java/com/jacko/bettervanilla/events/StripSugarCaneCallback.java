@@ -3,6 +3,8 @@ package com.jacko.bettervanilla.events;
 import com.jacko.bettervanilla.item.BVItems;
 
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
@@ -40,6 +42,13 @@ public class StripSugarCaneCallback implements UseItemCallback {
             countSugarCane : countDurability;
         
         player.swing(hand, strippingTool.getInteractAnimation(), true);
+        level.playSound(
+            null,
+            player.blockPosition(),
+            SoundEvents.AXE_STRIP.value(),
+            SoundSource.BLOCKS
+        );
+        
         sugarCane.shrink(countStrip);
         strippingTool.hurtAndBreak(countStrip, player, InteractionHand.MAIN_HAND);
         ItemStack result = new ItemStack(BVItems.STRIPPED_SUGAR_CANE, countStrip);
