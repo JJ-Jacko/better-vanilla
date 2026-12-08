@@ -32,10 +32,17 @@ public class StripSugarCaneCallback implements UseItemCallback {
             return InteractionResult.PASS;
         }
 
+        // Count sugarcane that needs to be stripped
+        int countSugarCane = player.isShiftKeyDown() ?
+            sugarCane.getCount() : 1;
+        int countDurability = strippingTool.getMaxDamage() - strippingTool.getDamageValue();
+        int countStrip = countDurability - countSugarCane >= 0 ?
+            countSugarCane : countDurability;
+        
         player.swing(hand, strippingTool.getInteractAnimation(), true);
-        sugarCane.shrink(1);
-        strippingTool.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
-        ItemStack result = new ItemStack(BVItems.STRIPPED_SUGAR_CANE);
+        sugarCane.shrink(countStrip);
+        strippingTool.hurtAndBreak(countStrip, player, InteractionHand.MAIN_HAND);
+        ItemStack result = new ItemStack(BVItems.STRIPPED_SUGAR_CANE, countStrip);
         if (!player.getInventory().add(result)) {
             player.drop(result, false, Prediction.SERVER_ONLY);
         }
