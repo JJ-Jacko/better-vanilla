@@ -15,9 +15,16 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class BVItems {
     // Items
+    public static final Item STRIPPED_SUGAR_CANE = registerItem(
+        BVItemIds.STRIPPED_SUGAR_CANE,
+        new Item.Properties()
+            .compostable(ContextIntProviders.COMPOSTABLE_LOW)
+            .food(BVFoods.STRIPPED_SUGAR_CANE)
+    );
     public static final Item SUGAR_CANE_BOTTLE = registerItem(
         BVItemIds.SUGAR_CANE_BOTTLE,
         new Item.Properties()
@@ -52,14 +59,6 @@ public class BVItems {
 
     private static Item registerItem(final ResourceKey<Item> id) {
         return registerItem(id, Item::new, new Item.Properties());
-    }
-
-    private static Item registerItem(
-            final BlockItemId id,
-            final Function<Item.Properties, Item> itemFactory,
-            final Item.Properties properties
-    ) {
-        return registerItem(id.item(), itemFactory, properties);
     }
 
     private static Item registerBlock(
