@@ -25,6 +25,7 @@ public class StripSugarCaneCallback implements UseItemCallback {
             return InteractionResult.PASS;
         }
 
+        // Inspect the offhand item and main-hand tool.
         ItemStack sugarCane = player.getOffhandItem();
         ItemStack strippingTool = player.getMainHandItem();
         if (!(sugarCane.is(Items.SUGAR_CANE))) {
@@ -41,6 +42,7 @@ public class StripSugarCaneCallback implements UseItemCallback {
         int countStrip = countDurability - countSugarCane >= 0 ?
             countSugarCane : countDurability;
         
+        // Play the stripping animation and sound
         player.swing(hand, strippingTool.getInteractAnimation(), true);
         level.playSound(
             null,
@@ -49,6 +51,7 @@ public class StripSugarCaneCallback implements UseItemCallback {
             SoundSource.BLOCKS
         );
         
+        // Consume the sugar cane, damage the tool and give the play stripped cane
         sugarCane.shrink(countStrip);
         strippingTool.hurtAndBreak(countStrip, player, InteractionHand.MAIN_HAND);
         ItemStack result = new ItemStack(BVItems.STRIPPED_SUGAR_CANE, countStrip);
