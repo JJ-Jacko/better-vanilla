@@ -15,9 +15,16 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class BVItems {
     // Items
+    public static final Item SUGAR_CANE_BAGASSE = registerItem(
+        BVItemIds.SUGAR_CANE_BAGASSE,
+        new Item.Properties()
+            .compostable(ContextIntProviders.COMPOSTABLE_LOW)
+            .cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS)
+    );
     public static final Item SUGAR_CANE_BOTTLE = registerItem(
         BVItemIds.SUGAR_CANE_BOTTLE,
         new Item.Properties()
