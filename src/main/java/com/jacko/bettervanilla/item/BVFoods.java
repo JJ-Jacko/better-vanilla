@@ -8,4 +8,9 @@ public class BVFoods {
         .saturationModifier(0.5F)
         .alwaysEdible()
         .build();
+    public static final FoodProperties STRIPPED_SUGAR_CANE = new FoodProperties.Builder()
+        .nutrition(1)
+        .saturationModifier(0.5F)
+        .alwaysEdible()
+        .build();
 }
