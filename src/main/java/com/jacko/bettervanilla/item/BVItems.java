@@ -15,12 +15,14 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class BVItems {
     // Items
     public static final Item SUGAR_CANE_BAGASSE = registerItem(
         BVItemIds.SUGAR_CANE_BAGASSE,
+        SugarCaneBagasseItem::new,
         new Item.Properties()
             .compostable(ContextIntProviders.COMPOSTABLE_LOW)
             .cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS)
@@ -99,5 +101,6 @@ public class BVItems {
 
     public static void init() {
         BVCommon.LOGGER.info("Initializing items...");
+        DispenserBlock.registerProjectileBehavior(SUGAR_CANE_BAGASSE);
     }
 }
