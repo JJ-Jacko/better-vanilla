@@ -17,6 +17,7 @@ public class BVLangENProvider extends FabricLanguageProvider {
     @Override
     public void generateTranslations(Provider registryLookup, TranslationBuilder builder) {
         builder.add("better_vanilla_items.better-vanilla", "Better Vanilla Items");
+        builder.add(BVItems.SUGAR_CANE_BAGASSE, "Sugar Cane Bagasse");
         builder.add(BVItems.SUGAR_CANE_BOTTLE, "Sugar Cane Bottle");
         builder.add(BVBlocks.SUGAR_CANE_BLOCK, "Sugar Cane Bale");
     }
