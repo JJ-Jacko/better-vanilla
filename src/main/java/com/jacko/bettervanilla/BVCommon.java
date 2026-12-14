@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import com.jacko.bettervanilla.block.BVBlocks;
 import com.jacko.bettervanilla.entity.BVEntities;
 import com.jacko.bettervanilla.item.BVItems;
+import com.jacko.bettervanilla.sound.BVSounds;
 
 public class BVCommon implements ModInitializer {
     public static final String MOD_ID = "better-vanilla";
@@ -21,6 +22,7 @@ public class BVCommon implements ModInitializer {
         BVBlocks.init();
         BVCreativeModeTabs.init();
         BVEntities.init();
+        BVSounds.init();
         registerFlammableBlocks();
     }
 
