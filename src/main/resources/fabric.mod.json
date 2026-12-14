@@ -16,6 +16,9 @@
 		"main": [
 			"com.jacko.bettervanilla.BVCommon"
 		],
+		"client": [
+			"com.jacko.bettervanilla.BVClient"
+		],
 		"fabric-datagen": [
 			"com.jacko.bettervanilla.datagen.BVData"
 		]

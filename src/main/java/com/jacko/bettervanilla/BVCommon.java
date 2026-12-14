@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.jacko.bettervanilla.block.BVBlocks;
+import com.jacko.bettervanilla.entity.BVEntities;
 import com.jacko.bettervanilla.item.BVItems;
 
 public class BVCommon implements ModInitializer {
@@ -19,6 +20,7 @@ public class BVCommon implements ModInitializer {
         BVItems.init();
         BVBlocks.init();
         BVCreativeModeTabs.init();
+        BVEntities.init();
         registerFlammableBlocks();
     }
 
