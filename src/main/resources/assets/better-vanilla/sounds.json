@@ -1,0 +1,8 @@
+{
+    "entity.sugar_cane_bagasse.throw": {
+        "sounds": [
+            "random/bow"
+        ],
+        "subtitle": "subtitles.better-vanilla.entity.sugar_cane_bagasse.throw"
+    }
+}
