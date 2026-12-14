@@ -3,6 +3,7 @@ package com.jacko.bettervanilla.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import com.jacko.bettervanilla.block.BVBlocks;
+import com.jacko.bettervanilla.entity.BVEntities;
 import com.jacko.bettervanilla.item.BVItems;
 import com.jacko.bettervanilla.sound.BVSounds;
 
@@ -20,6 +21,9 @@ public class BVLangENProvider extends FabricLanguageProvider {
         builder.add("better_vanilla_items.better-vanilla", "Better Vanilla Items");
         builder.add(BVItems.SUGAR_CANE_BAGASSE, "Sugar Cane Bagasse");
         builder.add(BVItems.SUGAR_CANE_BOTTLE, "Sugar Cane Bottle");
+
+        // Entity
+        builder.add(BVEntities.SUGAR_CANE_BAGASSE, "Sugar Cane Bagasse");
 
         // Sound
         builder.add(BVSounds.SUGAR_CANE_BAGASSE_THROW, "Sugar Cane Bagasse flies");
