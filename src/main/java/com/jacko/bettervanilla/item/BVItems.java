@@ -32,6 +32,7 @@ public class BVItems {
         new Item.Properties()
             .compostable(ContextIntProviders.COMPOSTABLE_LOW)
             .food(BVFoods.STRIPPED_SUGAR_CANE)
+            .usingConvertsTo(SUGAR_CANE_BAGASSE)
     );
     public static final Item SUGAR_CANE_BOTTLE = registerItem(
         BVItemIds.SUGAR_CANE_BOTTLE,
