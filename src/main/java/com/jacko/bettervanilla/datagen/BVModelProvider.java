@@ -22,6 +22,7 @@ public class BVModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators generators) {
         generators.generateFlatItem(BVItems.SUGAR_CANE_BAGASSE, ModelTemplates.FLAT_ITEM);
+        generators.generateFlatItem(BVItems.STRIPPED_SUGAR_CANE, ModelTemplates.FLAT_ITEM);
         generators.generateFlatItem(BVItems.SUGAR_CANE_BOTTLE, ModelTemplates.FLAT_ITEM);
     }
 }

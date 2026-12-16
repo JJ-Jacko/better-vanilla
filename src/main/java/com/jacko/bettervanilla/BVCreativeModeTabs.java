@@ -22,6 +22,7 @@ public class BVCreativeModeTabs {
         .title(Component.translatable("better_vanilla_items.better-vanilla"))
         .displayItems(((parameters, output) -> {
             output.accept(BVItems.SUGAR_CANE_BAGASSE);
+            output.accept(BVItems.STRIPPED_SUGAR_CANE);
             output.accept(BVItems.SUGAR_CANE_BOTTLE);
             output.accept(BVItems.SUGAR_CANE_BLOCK);
         }))
